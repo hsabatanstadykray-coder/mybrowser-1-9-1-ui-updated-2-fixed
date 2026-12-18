@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base surfaces -->
+    <color name="primary">#0E1C30</color>
+    <color name="primary_dark">#070E18</color>
+    <color name="primary_light">#1B2E49</color>
+    <color name="surface">#13233A</color>
+    <color name="surface_alt">#1A2C45</color>
+    <color name="surface_high">#24405F</color>
+
+    <!-- Accent -->
+    <color name="accent">#2BD4C0</color>
+    <color name="accent_dark">#17A896</color>
+    <color name="accent_soft">#332BD4C0</color>
+
+    <!-- URL bar -->
+    <color name="url_bar_bg">#101F33</color>
+    <color name="url_text">#EAF3FA</color>
+    <color name="url_hint">#7E97AE</color>
+
+    <!-- Text -->
+    <color name="white">#FFFFFF</color>
+    <color name="toolbar_text">#FFFFFF</color>
+    <color name="text_primary">#E8F1F8</color>
+    <color name="text_secondary">#A6BDD2</color>
+    <color name="text_muted">#7E97AE</color>
+
+    <!-- Lines & shadows -->
+    <color name="shadow">#40000000</color>
+    <color name="divider">#24405F</color>
+    <color name="progress_bg">#1E3450</color>
+    <color name="scrim">#B30A1526</color>
+    <color name="danger">#FF7A7A</color>
+</resources>

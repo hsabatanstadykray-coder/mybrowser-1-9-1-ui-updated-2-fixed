@@ -1,0 +1,69 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.es.browser'
+    compileSdk 34
+
+    defaultConfig {
+        resConfigs "ar", "en"
+        applicationId "com.es.browser"
+        minSdkVersion 17
+        targetSdkVersion 24
+        versionCode 14
+        versionName "1.9.1"
+    }
+
+    // Two builds from one source tree:
+    //   legacy - Android 4.2.1 and up, no extra libraries, translation falls back
+    //            to the Google Translate page overlay.
+    //   modern - Android 6.0 and up, on-device ML Kit translation, no CAPTCHA
+    //            and no page sent to Google.
+    flavorDimensions "translation"
+    productFlavors {
+        legacy {
+            dimension "translation"
+            minSdkVersion 17
+        }
+        modern {
+            dimension "translation"
+            minSdkVersion 23
+            ndk {
+                // x86 (32 bit) is left out: it only served old emulators and
+                // costs 17 MB in the package. x86_64 is kept for emulators.
+                abiFilters "armeabi-v7a", "arm64-v8a", "x86_64"
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            signingConfig signingConfigs.debug
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+        disable 'ExpiredTargetSdkVersion'
+    }
+}
+
+dependencies {
+    // لا مكتبات خارجية في التطبيق — للحفاظ على التوافق والحجم الصغير.
+    // الطبقة modern فقط تضيف محرك الترجمة المحلي.
+    testImplementation 'junit:junit:4.13.2'
+    modernImplementation 'com.google.mlkit:translate:17.0.3'
+}

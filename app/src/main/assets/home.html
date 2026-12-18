@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0E1C30">
+<title>MyBrowser</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    padding: 26px 18px 44px;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: #EAF3FA;
+    background:
+      radial-gradient(110% 70% at 85% -12%, rgba(35,110,124,.85) 0%, rgba(35,110,124,0) 58%),
+      radial-gradient(90% 65% at 5% 108%, rgba(20,72,92,.8) 0%, rgba(20,72,92,0) 62%),
+      linear-gradient(168deg, #0A1524 0%, #0E1C30 42%, #0F2A3B 100%);
+    background-attachment: fixed;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .wrap { width: 100%; max-width: 480px; }
+
+  /* ---- brand ---- */
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .mark {
+    width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center;
+    background: linear-gradient(150deg, #1D3E5C, #0C1728);
+    border: 1px solid rgba(43,212,192,.55);
+    box-shadow: 0 10px 26px rgba(0,0,0,.45), 0 0 0 6px rgba(43,212,192,.07);
+    animation: float 6s ease-in-out infinite;
+  }
+  .mark svg { width: 34px; height: 34px; }
+  @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+  .brand h1 { margin: 0; font-size: 22px; letter-spacing: .2px; font-weight: 700; }
+  .brand p { margin: 3px 0 0; font-size: 12.5px; color: #8FA9C2; }
+
+  /* ---- search island ---- */
+  .search {
+    position: relative; display: flex; align-items: center; gap: 10px;
+    background: rgba(22,42,64,.82); border: 1px solid rgba(64,110,146,.55);
+    border-radius: 26px; padding: 0 8px 0 8px; height: 54px;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+    transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+  }
+  .search:focus-within {
+    border-color: rgba(43,212,192,.85);
+    box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 0 4px rgba(43,212,192,.12);
+    transform: translateY(-1px);
+  }
+  .search svg { width: 20px; height: 20px; flex: 0 0 20px; opacity: .9; }
+  .search input {
+    flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent;
+    color: #EAF3FA; font-size: 15.5px; font-family: inherit;
+  }
+  .search input::placeholder { color: #7E97AE; }
+  .go {
+    border: 0; height: 38px; padding: 0 16px; border-radius: 20px; cursor: pointer;
+    background: linear-gradient(135deg, #2BD4C0, #17A896); color: #062320;
+    font: 700 14px inherit; font-family: inherit;
+  }
+  .go:active { transform: scale(.96); }
+
+  /* ---- quick links ---- */
+  .label {
+    margin: 26px 2px 10px; font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px;
+    text-transform: uppercase; color: #5FD8C6;
+  }
+  .links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .links a {
+    display: flex; align-items: center; gap: 10px; text-decoration: none; color: #E4EEF6;
+    background: rgba(27,48,72,.62); border: 1px solid rgba(64,110,146,.34);
+    border-radius: 14px; padding: 12px 13px; font-size: 13.5px; font-weight: 600;
+    transition: background .18s ease, transform .18s ease, border-color .18s ease;
+  }
+  .links a:active { transform: scale(.97); background: rgba(35,86,96,.75); border-color: rgba(43,212,192,.6); }
+  .dot {
+    width: 30px; height: 30px; border-radius: 10px; flex: 0 0 30px; display: grid; place-items: center;
+    font-size: 13px; font-weight: 800; color: #062320;
+  }
+  .d1 { background: linear-gradient(135deg,#FFC46B,#F28B2C); }
+  .d2 { background: linear-gradient(135deg,#8FD0FF,#3E8ED0); }
+  .d3 { background: linear-gradient(135deg,#B7F0C4,#3FA96A); }
+  .d4 { background: linear-gradient(135deg,#E2C3FF,#8A5CD6); }
+  .d5 { background: linear-gradient(135deg,#FFD1DE,#D6547A); }
+  .d6 { background: linear-gradient(135deg,#C7F5F5,#31A5AE); }
+
+  /* ---- stats ---- */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .stat {
+    background: rgba(16,32,50,.72); border: 1px solid rgba(64,110,146,.3);
+    border-radius: 14px; padding: 12px 10px; text-align: center;
+  }
+  .stat b { display: block; font-size: 19px; color: #2BD4C0; }
+  .stat span { font-size: 11px; color: #8FA9C2; }
+
+  .hint {
+    margin-top: 22px; font-size: 11.5px; line-height: 1.9; color: #7E97AE; text-align: center;
+  }
+  .hint b { color: #A9C6DC; font-weight: 600; }
+  .rail {
+    margin-top: 18px; height: 3px; border-radius: 2px;
+    background: linear-gradient(90deg, rgba(43,212,192,0), rgba(43,212,192,.85), rgba(43,212,192,0));
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="mark">
+      <svg viewBox="0 0 108 108" fill="none">
+        <circle cx="54" cy="54" r="27" stroke="#2BD4C0" stroke-width="6"/>
+        <ellipse cx="54" cy="54" rx="12" ry="27" stroke="#2BD4C0" stroke-width="4"/>
+        <line x1="27" y1="54" x2="81" y2="54" stroke="#2BD4C0" stroke-width="4" stroke-linecap="round"/>
+        <path d="M31.5 39.5 A30 30 0 0 1 76.5 39.5" stroke="#5AE8D6" stroke-width="4" stroke-linecap="round"/>
+        <path d="M31.5 68.5 A30 30 0 0 0 76.5 68.5" stroke="#5AE8D6" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>MyBrowser</h1>
+      <p>متصفح خفيف وسريع — خصوصيتك أولاً</p>
+    </div>
+  </div>
+
+  <form class="search" onsubmit="go(event)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#7FD8CE" stroke-width="2" stroke-linecap="round">
+      <circle cx="11" cy="11" r="6.2"/><line x1="15.6" y1="15.6" x2="20" y2="20"/>
+    </svg>
+    <input id="q" type="text" placeholder="ابحث في Google أو اكتب رابطاً…" autocomplete="off" />
+    <button class="go" type="submit">بحث</button>
+  </form>
+
+  <div class="label">مواقع سريعة</div>
+  <div class="links">
+    <a href="https://www.google.com/imghp?hl=ar"><span class="dot d1">G</span>صور Google</a>
+    <a href="https://www.youtube.com"><span class="dot d2">▶</span>يوتيوب</a>
+    <a href="https://ar.wikipedia.org"><span class="dot d3">W</span>ويكيبيديا</a>
+    <a href="https://github.com"><span class="dot d4">⌘</span>GitHub</a>
+    <a href="https://translate.google.com"><span class="dot d5">文</span>ترجمة</a>
+    <a href="https://www.bing.com"><span class="dot d6">B</span>Bing</a>
+  </div>
+
+  <div class="label">لمحة</div>
+  <div class="stats">
+    <div class="stat"><b id="sExt">0</b><span>إضافات مفعّلة</span></div>
+    <div class="stat"><b id="sBook">0</b><span>في المفضلة</span></div>
+    <div class="stat"><b id="sHist">0</b><span>في السجل</span></div>
+  </div>
+
+  <div class="rail"></div>
+  <div class="hint">
+    اسحب من الحافة اليمنى لفتح القائمة، أو اسحب من أعلى الصفحة للتحديث.<br>
+    <b>الإضافات</b> تعمل تلقائياً على المواقع التي تربطها بها.
+  </div>
+</div>
+
+<script>
+function go(e) {
+  e.preventDefault();
+  var q = document.getElementById('q').value.replace(/^\s+|\s+$/g, '');
+  if (!q) return;
+  if (/^https?:\/\//i.test(q)) { location.href = q; return; }
+  if (q.indexOf(' ') === -1 && (q.indexOf('.') > 0 || q.indexOf('/') > 0)) {
+    location.href = 'https://' + q;
+    return;
+  }
+  location.href = 'https://www.google.com/search?q=' + encodeURIComponent(q);
+}
+
+function fill(id, value) {
+  var node = document.getElementById(id);
+  if (node) node.textContent = value;
+}
+
+try {
+  if (typeof MyBrowserExtensions !== 'undefined' && MyBrowserExtensions.stats) {
+    var s = JSON.parse(MyBrowserExtensions.stats());
+    fill('sExt', s.extensions);
+    fill('sBook', s.bookmarks);
+    fill('sHist', s.history);
+  }
+} catch (err) { }
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+name: Nova Build - MyBrowser-1.9.1-ui-updated-2 (Android)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        run: |
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$SDK" ]; then echo "Android SDK not found at $SDK"; exit 1; fi
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "Using preinstalled Android SDK at $SDK"
+          ls "$SDK"
+          SDKMGR="$(find "$SDK/cmdline-tools" -path '*/bin/sdkmanager' 2>/dev/null | sort -V | tail -n 1)"
+          if [ -n "$SDKMGR" ]; then
+            yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+          fi
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK with Gradle
+        run: |
+          java -version
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew --version --no-daemon > /dev/null 2>&1 || ./gradlew --version --no-daemon
+            ./gradlew --no-daemon --stacktrace --console=plain assembleRelease
+          else
+            gradle --version
+            gradle --no-daemon --stacktrace --console=plain assembleRelease
+          fi
+
+      - name: Collect APK files
+        run: |
+          mkdir -p dist
+          APK_PATH=$(find . -path '*/build/outputs/apk/*.apk' -o -path '*/build/outputs/apk/*/*.apk' | grep -v 'androidTest' | head -n 1)
+          if [ -z "$APK_PATH" ]; then echo 'No APK found'; exit 1; fi
+          cp "$APK_PATH" "dist/MyBrowser-1.9.1-ui-updated-2-v1.0.${{ github.run_number }}.apk"
+          ls -lh dist/
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyBrowser-1.9.1-ui-updated-2-apk
+          path: dist/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: MyBrowser-1.9.1-ui-updated-2 v1.0.${{ github.run_number }}
+          make_latest: true
+          files: dist/*.apk

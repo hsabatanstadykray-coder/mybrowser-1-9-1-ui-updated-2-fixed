@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootFrame"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/primary">
+
+    <!-- The page fills the whole screen; there is no top bar. -->
+    <FrameLayout
+        android:id="@+id/webContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/primary">
+
+        <WebView
+            android:id="@+id/webView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/primary" />
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_gravity="top"
+            android:layout_marginTop="74dp"
+            android:max="100"
+            android:progress="0"
+            android:progressDrawable="@drawable/progress_bar"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/swipeRefreshSpinner"
+            style="?android:attr/progressBarStyleLarge"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="90dp"
+            android:padding="7dp"
+            android:background="@drawable/refresh_spinner_bg"
+            android:elevation="7dp"
+            android:indeterminate="true"
+            android:alpha="0"
+            android:contentDescription="جاري تحديث الصفحة"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <View
+        android:id="@+id/drawerScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/scrim"
+        android:alpha="0"
+        android:visibility="gone" />
+
+    <!-- Search bar: magnifier at the far left, menu at the far right, and all
+         three buttons share the same box, padding and gap. -->
+    <FrameLayout
+        android:id="@+id/browserToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_gravity="top"
+        android:layout_marginLeft="24dp"
+        android:layout_marginRight="24dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/url_bar_bg"
+        android:elevation="10dp">
+
+        <AutoCompleteTextView
+            android:id="@+id/etUrl"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:minWidth="0dp"
+            android:background="@android:color/transparent"
+            android:hint="ابحث في الويب أو اكتب رابطًا"
+            android:textColorHint="@color/url_hint"
+            android:textColor="@color/url_text"
+            android:textSize="16sp"
+            android:fontFamily="sans"
+            android:selectAllOnFocus="false"
+            android:paddingLeft="94dp"
+            android:paddingRight="50dp"
+            android:gravity="center_vertical|right"
+            android:singleLine="true"
+            android:imeOptions="actionSearch"
+            android:inputType="textUri"
+            android:completionThreshold="2"
+            android:dropDownHeight="wrap_content"
+            android:dropDownVerticalOffset="8dp"
+            android:textDirection="ltr"
+            android:contentDescription="البحث أو عنوان الموقع" />
+
+        <ImageView
+            android:id="@+id/btnMenu"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_gravity="right|center_vertical"
+            android:layout_marginRight="6dp"
+            android:padding="9dp"
+            android:src="@drawable/ic_menu"
+            android:background="@drawable/url_bar_icon_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="فتح القائمة الجانبية" />
+
+        <ImageView
+            android:id="@+id/searchIcon"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_gravity="left|center_vertical"
+            android:layout_marginLeft="6dp"
+            android:padding="9dp"
+            android:src="@drawable/ic_search"
+            android:background="@drawable/url_bar_icon_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="البحث" />
+
+        <ImageView
+            android:id="@+id/btnClearUrl"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_gravity="left|center_vertical"
+            android:layout_marginLeft="50dp"
+            android:padding="9dp"
+            android:src="@drawable/ic_close"
+            android:background="@drawable/url_bar_icon_bg"
+            android:visibility="gone"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="مسح حقل البحث" />
+    </FrameLayout>
+
+    <!-- Side panel: flush with the right edge, slides in from the right. -->
+    <LinearLayout
+        android:id="@+id/sideDrawer"
+        android:layout_width="330dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="right"
+        android:orientation="vertical"
+        android:background="@drawable/side_drawer_bg"
+        tools:ignore="RtlHardcoded"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="112dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="12dp"
+            android:background="@drawable/side_drawer_header_bg">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/drawerAppName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="MyBrowser"
+                    android:textColor="@color/toolbar_text"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/drawerSiteTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="الصفحة الرئيسية"
+                    android:textColor="#C8F3EC"
+                    android:textSize="13sp"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/drawerSiteAddress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="تبويب 1 من 6"
+                    android:textColor="#93AFC7"
+                    android:textSize="11sp"
+                    android:singleLine="true"
+                    android:ellipsize="middle" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/btnCloseDrawer"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="8dp"
+                android:padding="10dp"
+                android:src="@drawable/ic_close"
+                android:background="@drawable/btn_selector"
+                android:contentDescription="إغلاق اللوحة"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:scrollbars="vertical">
+            <LinearLayout
+                android:id="@+id/drawerItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="10dp"
+                android:paddingBottom="18dp" />
+        </ScrollView>
+    </LinearLayout>
+
+    <View
+        android:id="@+id/drawerEdge"
+        android:layout_width="22dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="right"
+        android:background="@android:color/transparent"
+        android:visibility="visible" />
+</FrameLayout>
