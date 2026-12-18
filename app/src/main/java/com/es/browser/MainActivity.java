@@ -693,7 +693,7 @@ public class MainActivity extends Activity implements Terminal.Host {
         etUrl.post(new Runnable() {
             @Override public void run() {
                 InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-                if (imm != null) imm.showSoftInput(etUrl.getWindowToken(), 0);
+                if (imm != null) imm.showSoftInput(etUrl, 0);
             }
         });
     }
@@ -1980,7 +1980,6 @@ public class MainActivity extends Activity implements Terminal.Host {
                 .setTitle("قراءة هيكل الصفحة")
                 .setView(content)
                 .setNegativeButton("إغلاق", null)
-                .create()
                 );
 
         htmlButton.setOnClickListener(new View.OnClickListener() {
@@ -3577,11 +3576,6 @@ public class MainActivity extends Activity implements Terminal.Host {
                 }
             }
             if (granted.isEmpty()) return;
-            if (Build.VERSION.SDK_INT >= 33) {
-                revokePermissions(granted.toArray(new String[0]), new java.util.concurrent.Executor() {
-                    @Override public void execute(Runnable command) { runOnUiThread(command); }
-                });
-            }
         } catch (Exception ignored) { }
     }
 

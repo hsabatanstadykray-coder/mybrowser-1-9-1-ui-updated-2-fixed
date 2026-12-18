@@ -16,6 +16,7 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.webkit.WebView;
 import android.widget.TextView;
 
 import java.net.HttpURLConnection;
@@ -347,7 +348,7 @@ final class Terminal {
         open = terminal;
         dialog.show();
         host.sizePopup(dialog);
-        terminal.appendLine("ترمينال", welcome());
+        terminal.appendLine("ترمينال", terminal.welcome());
     }
 
     private String welcome() {

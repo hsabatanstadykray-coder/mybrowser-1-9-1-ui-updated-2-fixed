@@ -59,14 +59,14 @@ public final class OnlineTranslator {
         }
         new Thread(new Runnable() {
             @Override public void run() {
-                run(sources, sourceLanguage, targetLanguage, callback);
+                runTranslation(sources, sourceLanguage, targetLanguage, callback);
             }
         }, "MyBrowser-OnlineTranslator").start();
     }
 
     /** The worker that talks to the network and fills the results. */
-    private static void run(final List<String> sources, final String sourceLanguage,
-                            final String targetLanguage, final Callback callback) {
+    private static void runTranslation(final List<String> sources, final String sourceLanguage,
+                                       final String targetLanguage, final Callback callback) {
         final String source = TextUtils.isEmpty(sourceLanguage) ? "auto" : sourceLanguage;
         final String target = TextUtils.isEmpty(targetLanguage) ? "ar" : targetLanguage;
         final String[] results = new String[sources.size()];
