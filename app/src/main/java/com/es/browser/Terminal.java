@@ -356,10 +356,8 @@ final class Terminal {
         StringBuilder sb = new StringBuilder();
         sb.append("MyBrowser 1.9.1 — ");
         sb.append(catalog().size());
-        sb.append(" أمرًا جاهزًا. اكتب اسم الأمر أو اضغط عليه.
-");
-        sb.append("الموقع الحالي: ").append(TextUtils.isEmpty(title) ? "—" : title).append("
-");
+        sb.append(" أمرًا جاهزًا. اكتب اسم الأمر أو اضغط عليه.\n");
+        sb.append("الموقع الحالي: ").append(TextUtils.isEmpty(title) ? "—" : title).append("\n");
         sb.append("الرابط: ").append(TextUtils.isEmpty(url) ? "—" : url);
         return sb.toString();
     }
